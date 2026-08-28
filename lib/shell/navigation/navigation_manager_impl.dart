@@ -1,0 +1,73 @@
+import 'package:flutter/material.dart';
+import 'package:pocket_wallet/shell/presentation/pages/home_page.dart';
+import '../../core/navigation/enums/app_bottom_sheet_enum.dart';
+import '../../core/navigation/enums/app_popup_enum.dart';
+import '../../core/navigation/enums/app_route_enum.dart';
+import '../../core/navigation/navigation_manager.dart';
+
+class NavigationManagerImpl implements NavigationManager {
+  NavigationManagerImpl({GlobalKey<NavigatorState>? navigatorKey})
+      : _navigatorKey = navigatorKey ?? GlobalKey<NavigatorState>();
+
+  final GlobalKey<NavigatorState> _navigatorKey;
+
+  @override
+  GlobalKey<NavigatorState> get navigatorKey => _navigatorKey;
+
+  NavigatorState get _navigator => _navigatorKey.currentState!;
+
+  BuildContext get _context => _navigator.overlay!.context;
+
+  @override
+  Future<T?> push<T>(AppRouteEnum route) {
+    return _navigator.push<T>(
+      MaterialPageRoute(builder: (_) => _buildRoute(route)),
+    );
+  }
+
+  @override
+  void pop<T>([T? result]) {
+    _navigator.pop<T>(result);
+  }
+
+  @override
+  Future<T?> showBottomSheet<T>({
+    required AppBottomSheetEnum bottomSheet, bool isDismissible = true}) {
+    return showModalBottomSheet<T>(
+      context: _context,
+      isDismissible: isDismissible,
+      enableDrag: isDismissible,
+      builder: (_) => _buildBottomSheet(bottomSheet),
+    );
+  }
+
+  @override
+  Future<T?> showPopup<T>({
+    required AppPopupEnum popup,
+    bool barrierDismissible = true,
+  }) {
+    return showDialog<T>(
+      context: _context,
+      barrierDismissible: barrierDismissible,
+      builder: (_) => _buildPopup(popup),
+    );
+  }
+
+  Widget _buildRoute(AppRouteEnum route) {
+    return switch (route) {
+      AppRouteEnum.home => const HomePage(),
+    };
+  }
+
+  Widget _buildBottomSheet(AppBottomSheetEnum bottomSheet) {
+    return switch (bottomSheet) {
+      AppBottomSheetEnum.example => const SizedBox.shrink(),
+    };
+  }
+
+  Widget _buildPopup(AppPopupEnum popup) {
+    return switch (popup) {
+      AppPopupEnum.example => const SizedBox.shrink(),
+    };
+  }
+}

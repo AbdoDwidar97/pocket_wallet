@@ -1,0 +1,68 @@
+{
+  "project_info": {
+    "project_number": "534112801900",
+    "project_id": "pocket-wallet-fe4c3",
+    "storage_bucket": "pocket-wallet-fe4c3.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:534112801900:android:94a6c93fe2e6d5ce137449",
+        "android_client_info": {
+          "package_name": "me.dwidar.pocket_wallet"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "534112801900-p23rmj7bl5cjenaf1lpbi4d48olt7k47.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDIULcHHYDndrt1E4qTy43H9LquJQkj85Q"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "534112801900-p23rmj7bl5cjenaf1lpbi4d48olt7k47.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:534112801900:android:ba4897e308e6fc9d137449",
+        "android_client_info": {
+          "package_name": "me.dwidar.pocketwallet"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "534112801900-p23rmj7bl5cjenaf1lpbi4d48olt7k47.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDIULcHHYDndrt1E4qTy43H9LquJQkj85Q"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "534112801900-p23rmj7bl5cjenaf1lpbi4d48olt7k47.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

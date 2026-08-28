@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:pocket_wallet/shell/presentation/pages/home_page.dart';
+import 'package:pocket_wallet/shell/presentation/auth_feature/auth_feature_screen.dart';
 import '../../core/navigation/enums/app_bottom_sheet_enum.dart';
 import '../../core/navigation/enums/app_popup_enum.dart';
 import '../../core/navigation/enums/app_route_enum.dart';
@@ -55,7 +55,8 @@ class NavigationManagerImpl implements NavigationManager {
 
   Widget _buildRoute(AppRouteEnum route) {
     return switch (route) {
-      AppRouteEnum.home => const HomePage(),
+      AppRouteEnum.auth => const AuthFeatureScreen(),
+      AppRouteEnum.home => const AuthFeatureScreen(),
     };
   }
 

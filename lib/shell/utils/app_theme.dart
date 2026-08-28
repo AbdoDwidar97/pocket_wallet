@@ -86,6 +86,24 @@ abstract final class AppTheme {
         ),
       ),
       
+      // Outlined Button Theme configuration
+      outlinedButtonTheme: OutlinedButtonThemeData(
+        style: OutlinedButton.styleFrom(
+          backgroundColor: colorScheme.surfaceContainer,
+          foregroundColor: colorScheme.onSurface,
+          side: BorderSide(color: colorScheme.outline),
+          elevation: 0,
+          minimumSize: const Size.fromHeight(56),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(16),
+          ),
+          textStyle: const TextStyle(
+            fontSize: 16,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+      ),
+      
       // Text Field / Input Decoration Theme configuration
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
@@ -154,6 +172,16 @@ abstract final class AppTheme {
           fontSize: 12,
           fontWeight: FontWeight.bold,
           letterSpacing: 1.2,
+        ),
+        labelMedium: TextStyle(
+          color: colorScheme.onSurfaceVariant,
+          fontSize: 12,
+          fontWeight: FontWeight.w500,
+        ),
+        bodySmall: TextStyle(
+          color: colorScheme.onSurfaceVariant,
+          fontSize: 13,
+          fontWeight: FontWeight.normal,
         ),
       ),
     );

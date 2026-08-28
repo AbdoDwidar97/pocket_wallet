@@ -8,5 +8,5 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp();
   initDependencies(ServiceLocatorImpl());
-  runApp(const PocketWalletApp());
+  runApp(PocketWalletApp());
 }

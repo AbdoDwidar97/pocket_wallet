@@ -6,11 +6,12 @@ import 'package:pocket_wallet/shell/presentation/pages/home_page.dart';
 import 'package:pocket_wallet/shell/utils/app_util.dart';
 
 import '../../core/navigation/navigation_manager.dart';
+import '../utils/app_theme.dart';
 
 class PocketWalletApp extends StatelessWidget {
-  const PocketWalletApp({super.key});
+  PocketWalletApp({super.key});
 
-  static final ServiceLocator _sl = ServiceLocatorImpl();
+  final ServiceLocator _sl = ServiceLocatorImpl();
 
   @override
   Widget build(BuildContext context) {
@@ -20,6 +21,9 @@ class PocketWalletApp extends StatelessWidget {
       title: AppConstants.appName,
       debugShowCheckedModeBanner: false,
       navigatorKey: navigationManager.navigatorKey,
+      theme: AppTheme.lightTheme,
+      darkTheme: AppTheme.darkTheme,
+      themeMode: ThemeMode.system,
       builder: (context, child) {
         AppUtil.init(context);
         return child ?? const SizedBox.shrink();

@@ -7,13 +7,22 @@ import 'theme_state.dart';
 
 class ThemeBloc extends BaseBloc<ThemeEvent, ThemeState> {
   ThemeBloc() : super(const ThemeState()) {
+    on<InitThemeEvent>(_onInitTheme);
     on<ToggleThemeEvent>(_onToggleTheme);
   }
 
+  void _onInitTheme(InitThemeEvent event, Emitter<ThemeState> emit) {
+    emit(state.copyWith(themeMode: event.themeMode));
+  }
+
   void _onToggleTheme(ToggleThemeEvent event, Emitter<ThemeState> emit) {
-    final isCurrentlyDark = state.themeMode != ThemeMode.light;
+    if (state.themeMode == ThemeMode.light){
+      emit(state.copyWith(themeMode: ThemeMode.dark));
+      return;
+    }
     emit(state.copyWith(
-      themeMode: isCurrentlyDark ? ThemeMode.light : ThemeMode.dark,
+      themeMode: ThemeMode.light,
     ));
   }
 }
+

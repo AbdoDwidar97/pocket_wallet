@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'app_colors.dart';
+import 'app_util.dart';
 
 abstract final class AppTheme {
   static ColorScheme get darkColorScheme => const ColorScheme.dark(
@@ -55,7 +56,7 @@ abstract final class AppTheme {
         iconTheme: IconThemeData(color: colorScheme.onSurface),
         titleTextStyle: TextStyle(
           color: colorScheme.onSurface,
-          fontSize: 18,
+          fontSize: AppUtil.sp(18),
           fontWeight: FontWeight.w600,
         ),
       ),
@@ -79,8 +80,8 @@ abstract final class AppTheme {
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(16),
           ),
-          textStyle: const TextStyle(
-            fontSize: 16,
+          textStyle: TextStyle(
+            fontSize: AppUtil.sp(16),
             fontWeight: FontWeight.bold,
           ),
         ),
@@ -97,8 +98,8 @@ abstract final class AppTheme {
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(16),
           ),
-          textStyle: const TextStyle(
-            fontSize: 16,
+          textStyle: TextStyle(
+            fontSize: AppUtil.sp(16),
             fontWeight: FontWeight.w600,
           ),
         ),
@@ -110,11 +111,11 @@ abstract final class AppTheme {
         fillColor: colorScheme.surfaceContainer,
         hintStyle: TextStyle(
           color: colorScheme.onSurfaceVariant.withAlpha(153),
-          fontSize: 16,
+          fontSize: AppUtil.sp(16),
         ),
         labelStyle: TextStyle(
           color: colorScheme.onSurfaceVariant,
-          fontSize: 14,
+          fontSize: AppUtil.sp(14),
           fontWeight: FontWeight.w500,
         ),
         contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
@@ -139,51 +140,52 @@ abstract final class AppTheme {
       textTheme: TextTheme(
         headlineLarge: TextStyle(
           color: colorScheme.onSurface,
-          fontSize: 32,
+          fontSize: AppUtil.sp(32),
           fontWeight: FontWeight.bold,
         ),
         headlineMedium: TextStyle(
           color: colorScheme.onSurface,
-          fontSize: 24,
+          fontSize: AppUtil.sp(24),
           fontWeight: FontWeight.bold,
         ),
         titleLarge: TextStyle(
           color: colorScheme.onSurface,
-          fontSize: 20,
+          fontSize: AppUtil.sp(20),
           fontWeight: FontWeight.w600,
         ),
         titleMedium: TextStyle(
           color: colorScheme.onSurface,
-          fontSize: 16,
+          fontSize: AppUtil.sp(16),
           fontWeight: FontWeight.w600,
         ),
         bodyLarge: TextStyle(
           color: colorScheme.onSurface,
-          fontSize: 16,
+          fontSize: AppUtil.sp(16),
           fontWeight: FontWeight.normal,
         ),
         bodyMedium: TextStyle(
           color: colorScheme.onSurfaceVariant,
-          fontSize: 14,
+          fontSize: AppUtil.sp(14),
           fontWeight: FontWeight.normal,
         ),
         labelLarge: TextStyle(
           color: colorScheme.onSurfaceVariant,
-          fontSize: 12,
+          fontSize: AppUtil.sp(12),
           fontWeight: FontWeight.bold,
           letterSpacing: 1.2,
         ),
         labelMedium: TextStyle(
           color: colorScheme.onSurfaceVariant,
-          fontSize: 12,
+          fontSize: AppUtil.sp(12),
           fontWeight: FontWeight.w500,
         ),
         bodySmall: TextStyle(
           color: colorScheme.onSurfaceVariant,
-          fontSize: 13,
+          fontSize: AppUtil.sp(13),
           fontWeight: FontWeight.normal,
         ),
       ),
     );
   }
 }
+

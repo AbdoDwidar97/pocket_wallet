@@ -1,11 +1,10 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:pocket_wallet/core/network/network_executor.dart';
-import 'package:pocket_wallet/core/packages/firestore/firestore_client.dart';
-
 import '../../../core/network/app_result.dart';
 import '../../../core/network/network_failure.dart';
+import '../../../core/packages/nosql/nosql_client.dart';
 
-class FirestoreClientImpl implements FirestoreClient {
+class FirestoreClientImpl implements NoSqlClient {
   final NetworkExecutor _executor;
   final FirebaseFirestore _firestore;
 
@@ -31,7 +30,11 @@ class FirestoreClientImpl implements FirestoreClient {
     return _executor.execute(
       () => _guard(() async {
         final snapshot = await _firestore.collection(collection).doc(id).get();
-        return snapshot.data();
+        final data = snapshot.data();
+        if (data != null) {
+          data['id'] = snapshot.id;
+        }
+        return data;
       }),
       fallbackMessage: 'Failed to fetch document.',
     );

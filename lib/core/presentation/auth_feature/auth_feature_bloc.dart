@@ -1,11 +1,15 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:pocket_wallet/core/auth_manager/auth_manager.dart';
 import 'package:pocket_wallet/core/presentation/base_bloc/base_bloc.dart';
-
+import '../../../shell/di/service_locator_impl.dart';
 import 'auth_feature_event.dart';
 import 'auth_feature_state.dart';
 
 class AuthFeatureBloc extends BaseBloc<AuthFeatureEvent, AuthFeatureState> {
-  AuthFeatureBloc() : super(const AuthFeatureState()) {
+  final AuthManager _authManager;
+
+  AuthFeatureBloc() : _authManager = sLocator.get<AuthManager>(),
+        super(const AuthFeatureState()) {
     on<ToggleAuthModeEvent>(_onToggleAuthMode);
     on<GoogleSignInRequestedEvent>(_onGoogleSignIn);
     on<BiometricsSignInRequestedEvent>(_onBiometricsSignIn);
@@ -23,9 +27,22 @@ class AuthFeatureBloc extends BaseBloc<AuthFeatureEvent, AuthFeatureState> {
     GoogleSignInRequestedEvent event,
     Emitter<AuthFeatureState> emit,
   ) async {
-    emit(state.copyWith(isLoading: true));
-    await Future.delayed(Duration(seconds: 3));
-    emit(state.copyWith(isLoading: false));
+    emit(state.copyWith(isLoading: true, errorMessage: null));
+
+    var signInResult = await _authManager.signIn();
+    signInResult.when(
+        onSuccess: (userModel){
+          emit(state.copyWith(isLoading: false, isAuthenticated: true));
+          print("User Authenticated: $userModel");
+        },
+        onFailure: (error){
+          emit(state.copyWith(
+            isLoading: false,
+            errorMessage: error,
+          ));
+          print("Error: $error");
+        }
+    );
   }
 
   Future<void> _onBiometricsSignIn(
@@ -46,3 +63,4 @@ class AuthFeatureBloc extends BaseBloc<AuthFeatureEvent, AuthFeatureState> {
     emit(state.copyWith(isLoading: false));
   }
 }
+

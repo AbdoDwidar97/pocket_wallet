@@ -1,6 +1,6 @@
 import 'package:pocket_wallet/core/network/app_result.dart';
 
-abstract interface class FirestoreClient {
+abstract interface class NoSqlClient {
   Future<AppResult<Map<String, dynamic>?>> getDocument({
     required String collection,
     required String id,

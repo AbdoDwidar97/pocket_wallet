@@ -20,20 +20,13 @@ class LoadingOverlay extends StatelessWidget {
     return Positioned.fill(
       child: AbsorbPointer(
         child: ColoredBox(
-          color: Colors.black.withAlpha(128), // 50 % opacity
+          color: Colors.black.withAlpha(200),
           child: Center(
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 48),
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(8),
-                child: LinearProgressIndicator(
-                  minHeight: 6,
-                  backgroundColor:
-                      colorScheme.onSurface.withAlpha(30),
-                  valueColor: AlwaysStoppedAnimation<Color>(
-                    colorScheme.primary,
-                  ),
-                ),
+            child: CircularProgressIndicator(
+              backgroundColor:
+                  colorScheme.onSurface.withAlpha(30),
+              valueColor: AlwaysStoppedAnimation<Color>(
+                colorScheme.primary,
               ),
             ),
           ),

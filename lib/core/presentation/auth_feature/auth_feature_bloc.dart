@@ -24,7 +24,7 @@ class AuthFeatureBloc extends BaseBloc<AuthFeatureEvent, AuthFeatureState> {
     Emitter<AuthFeatureState> emit,
   ) async {
     emit(state.copyWith(isLoading: true));
-    // TODO: Implement Google Sign-In
+    await Future.delayed(Duration(seconds: 3));
     emit(state.copyWith(isLoading: false));
   }
 

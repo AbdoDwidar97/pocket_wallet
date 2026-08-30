@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../utils/app_util.dart';
+import '../../../utils/helpers/ui_helpers.dart';
 
 class BiometricsButton extends StatelessWidget {
   const BiometricsButton({
@@ -43,16 +44,16 @@ class BiometricsButton extends StatelessWidget {
                 size: AppUtil.sp(24),
               ),
             ),
-            SizedBox(width: AppUtil.sp(16)),
+            UiHelpers.horizontalSpace(0.04),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
                     'Use Biometrics',
-                    style: textTheme.titleMedium,
+                    style: textTheme.titleSmall?.copyWith(fontWeight: FontWeight.bold),
                   ),
-                  SizedBox(height: AppUtil.sp(2)),
+                  UiHelpers.verticalSpace(0.005),
                   Text(
                     'Fingerprint \u00b7 Touch to authenticate',
                     style: textTheme.labelMedium,

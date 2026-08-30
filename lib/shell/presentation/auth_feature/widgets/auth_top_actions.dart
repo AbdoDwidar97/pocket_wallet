@@ -4,6 +4,7 @@ import 'package:pocket_wallet/core/presentation/theme/theme_bloc.dart';
 import 'package:pocket_wallet/core/presentation/theme/theme_event.dart';
 
 import '../../../utils/app_util.dart';
+import '../../../utils/helpers/ui_helpers.dart';
 
 /// A row of action buttons (language switch and theme toggle) displayed
 /// at the top of the authentication screen.
@@ -39,7 +40,7 @@ class AuthTopActions extends StatelessWidget {
             ),
           ),
         ),
-        SizedBox(width: AppUtil.sp(8)),
+        UiHelpers.horizontalSpace(0.02),
         GestureDetector(
           onTap: () {
             context.read<ThemeBloc>().add(ToggleThemeEvent());

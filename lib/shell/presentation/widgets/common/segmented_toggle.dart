@@ -56,8 +56,8 @@ class SegmentedToggle extends StatelessWidget {
                   child: AnimatedDefaultTextStyle(
                     duration: const Duration(milliseconds: 200),
                     style: (isSelected
-                            ? textTheme.titleMedium
-                            : textTheme.bodyLarge)!
+                            ? textTheme.titleSmall
+                            : textTheme.bodyMedium)!
                         .copyWith(
                       color: isSelected
                           ? colorScheme.onPrimary

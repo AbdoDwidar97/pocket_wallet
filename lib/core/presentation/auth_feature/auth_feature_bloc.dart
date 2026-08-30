@@ -1,5 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:pocket_wallet/core/auth_manager/auth_manager.dart';
+import 'package:pocket_wallet/core/navigation/enums/app_route_enum.dart';
 import 'package:pocket_wallet/core/presentation/base_bloc/base_bloc.dart';
 import '../../../shell/di/service_locator_impl.dart';
 import 'auth_feature_event.dart';
@@ -33,14 +34,14 @@ class AuthFeatureBloc extends BaseBloc<AuthFeatureEvent, AuthFeatureState> {
     signInResult.when(
         onSuccess: (userModel){
           emit(state.copyWith(isLoading: false, isAuthenticated: true));
-          print("User Authenticated: $userModel");
+          _onSuccessAuth();
         },
         onFailure: (error){
           emit(state.copyWith(
             isLoading: false,
             errorMessage: error,
           ));
-          print("Error: $error");
+          handleError(error);
         }
     );
   }
@@ -61,6 +62,10 @@ class AuthFeatureBloc extends BaseBloc<AuthFeatureEvent, AuthFeatureState> {
     emit(state.copyWith(isLoading: true));
     // TODO: Implement Sign Up
     emit(state.copyWith(isLoading: false));
+  }
+
+  void _onSuccessAuth() {
+    navigationManager.pushReplacement(AppRouteEnum.dashboard);
   }
 }
 

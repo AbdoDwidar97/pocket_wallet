@@ -12,7 +12,7 @@ class TermsText extends StatelessWidget {
     return RichText(
       textAlign: TextAlign.center,
       text: TextSpan(
-        style: textTheme.bodySmall,
+        style: textTheme.labelMedium,
         children: [
           const TextSpan(text: 'By continuing, you agree to our '),
           TextSpan(

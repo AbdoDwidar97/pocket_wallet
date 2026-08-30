@@ -80,7 +80,6 @@ class GoogleAuthManagerImpl implements AuthManager {
     } on FirebaseAuthException catch (e) {
       return Failure(e.message ?? 'Authentication failed.');
     } catch (e) {
-      print("WHAT ??????? ${e.toString()}");
       return const Failure('An unexpected error occurred. Please try again.');
     }
   }

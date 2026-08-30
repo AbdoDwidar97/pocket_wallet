@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import 'arguments/popup_args.dart';
+
 import 'enums/app_bottom_sheet_enum.dart';
 import 'enums/app_popup_enum.dart';
 import 'enums/app_route_enum.dart';
@@ -9,6 +11,8 @@ abstract interface class NavigationManager {
   GlobalKey<NavigatorState> get navigatorKey;
 
   Future<T?> push<T>(AppRouteEnum route);
+
+  Future<T?> pushReplacement<T>(AppRouteEnum route);
 
   void pop<T>([T? result]);
 
@@ -20,5 +24,6 @@ abstract interface class NavigationManager {
   Future<T?> showPopup<T>({
     required AppPopupEnum popup,
     bool barrierDismissible = true,
+    PopupArgs? arguments,
   });
 }

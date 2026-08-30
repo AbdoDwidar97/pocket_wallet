@@ -31,7 +31,7 @@ class AuthBottomCta extends StatelessWidget {
             },
             child: RichText(
               text: TextSpan(
-                style: textTheme.bodyMedium,
+                style: textTheme.labelMedium,
                 children: [
                   TextSpan(
                     text: isSignIn
@@ -40,7 +40,7 @@ class AuthBottomCta extends StatelessWidget {
                   ),
                   TextSpan(
                     text: isSignIn ? 'Sign Up' : 'Sign In',
-                    style: TextStyle(
+                    style: textTheme.labelLarge?.copyWith(
                       color: colorScheme.primary,
                       fontWeight: FontWeight.bold,
                     ),

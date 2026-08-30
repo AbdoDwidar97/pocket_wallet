@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
-
-import '../../../utils/app_util.dart';
+import '../../../utils/helpers/ui_helpers.dart';
 
 class GoogleSignInButton extends StatelessWidget {
   const GoogleSignInButton({
@@ -27,10 +26,10 @@ class GoogleSignInButton extends StatelessWidget {
               color: colorScheme.primary,
             ),
           ),
-          SizedBox(width: AppUtil.sp(12)),
+          UiHelpers.horizontalSpace(0.03),
           Text(
             'Continue with Google',
-            style: textTheme.titleMedium,
+            style: textTheme.titleSmall?.copyWith(fontWeight: FontWeight.bold),
           ),
         ],
       ),

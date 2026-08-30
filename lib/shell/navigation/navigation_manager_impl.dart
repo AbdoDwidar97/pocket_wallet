@@ -1,9 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:pocket_wallet/shell/presentation/auth_feature/auth_feature_screen.dart';
+import 'package:pocket_wallet/shell/presentation/dashboard_feature/dashboard_feature_screen.dart';
 import '../../core/navigation/enums/app_bottom_sheet_enum.dart';
 import '../../core/navigation/enums/app_popup_enum.dart';
 import '../../core/navigation/enums/app_route_enum.dart';
 import '../../core/navigation/navigation_manager.dart';
+import '../../core/navigation/arguments/popup_args.dart';
+import '../../core/navigation/arguments/info_and_error_popup_args.dart';
+import '../presentation/widgets/popups/info_and_error_popup.dart';
 
 class NavigationManagerImpl implements NavigationManager {
   NavigationManagerImpl({GlobalKey<NavigatorState>? navigatorKey})
@@ -22,6 +26,13 @@ class NavigationManagerImpl implements NavigationManager {
   Future<T?> push<T>(AppRouteEnum route) {
     return _navigator.push<T>(
       MaterialPageRoute(builder: (_) => _buildRoute(route)),
+    );
+  }
+
+  @override
+  Future<T?> pushReplacement<T>(AppRouteEnum route) {
+    return _navigator.pushReplacement(
+      MaterialPageRoute<T>(builder: (_) => _buildRoute(route)),
     );
   }
 
@@ -45,18 +56,19 @@ class NavigationManagerImpl implements NavigationManager {
   Future<T?> showPopup<T>({
     required AppPopupEnum popup,
     bool barrierDismissible = true,
+    PopupArgs? arguments,
   }) {
     return showDialog<T>(
       context: _context,
       barrierDismissible: barrierDismissible,
-      builder: (_) => _buildPopup(popup),
+      builder: (_) => _buildPopup(popup, arguments),
     );
   }
 
   Widget _buildRoute(AppRouteEnum route) {
     return switch (route) {
       AppRouteEnum.auth => const AuthFeatureScreen(),
-      AppRouteEnum.home => const AuthFeatureScreen(),
+      AppRouteEnum.dashboard => const DashboardFeatureScreen(),
     };
   }
 
@@ -66,9 +78,11 @@ class NavigationManagerImpl implements NavigationManager {
     };
   }
 
-  Widget _buildPopup(AppPopupEnum popup) {
+  Widget _buildPopup(AppPopupEnum popup, PopupArgs? arguments) {
     return switch (popup) {
-      AppPopupEnum.example => const SizedBox.shrink(),
+      AppPopupEnum.infoAndError => InfoAndErrorPopup(
+        arguments: arguments as InfoAndErrorPopupArgs,
+      ),
     };
   }
 }

@@ -31,7 +31,8 @@ class _AuthFeatureView extends StatelessWidget {
     final theme = Theme.of(context);
 
     return BlocBuilder<AuthFeatureBloc, AuthFeatureState>(
-      buildWhen: (previous, current) => previous.isLoading != current.isLoading,
+      buildWhen: (previous, current) =>
+          previous.isLoading != current.isLoading,
       builder: (context, state) {
         return Stack(
           children: [
@@ -48,17 +49,17 @@ class _AuthFeatureView extends StatelessWidget {
                       UiHelpers.verticalSpace(0.015),
                       Text(
                         'POCKET WALLET',
-                        style: theme.textTheme.labelLarge,
+                        style: theme.textTheme.labelMedium,
                       ),
                       UiHelpers.verticalSpace(0.01),
                       Text(
                         'Your money, organized.',
-                        style: theme.textTheme.headlineLarge,
+                        style: theme.textTheme.headlineMedium,
                       ),
                       UiHelpers.verticalSpace(0.01),
                       Text(
                         'Track expenses, manage your cash reserve, and stay on top of your finances.',
-                        style: theme.textTheme.bodyMedium,
+                        style: theme.textTheme.bodySmall,
                       ),
                       UiHelpers.verticalSpace(0.035),
                       const AuthModeToggle(),
@@ -79,3 +80,4 @@ class _AuthFeatureView extends StatelessWidget {
     );
   }
 }
+

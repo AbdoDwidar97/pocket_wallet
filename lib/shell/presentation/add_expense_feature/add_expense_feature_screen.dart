@@ -3,15 +3,15 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
 import 'package:pocket_wallet/core/navigation/arguments/add_expense_screen_args.dart';
 import 'package:pocket_wallet/core/models/expense_type.dart';
-import 'package:pocket_wallet/core/presentation/add_expense/add_expense_bloc.dart';
-import 'package:pocket_wallet/core/presentation/add_expense/add_expense_event.dart';
-import 'package:pocket_wallet/core/presentation/add_expense/add_expense_state.dart';
 import 'package:pocket_wallet/shell/presentation/widgets/common/app_text_field.dart';
 import 'package:pocket_wallet/shell/presentation/widgets/common/loading_overlay.dart';
 import 'package:pocket_wallet/shell/presentation/widgets/common/primary_button.dart';
 import 'package:pocket_wallet/shell/presentation/widgets/common/segmented_toggle.dart';
 import 'package:pocket_wallet/shell/utils/app_colors.dart';
 import 'package:pocket_wallet/shell/utils/helpers/ui_helpers.dart';
+import '../../../core/presentation/add_expense_feature/add_expense_feature_bloc.dart';
+import '../../../core/presentation/add_expense_feature/add_expense_feature_event.dart';
+import '../../../core/presentation/add_expense_feature/add_expense_feature_state.dart';
 import 'widgets/transaction_preview_card.dart';
 
 class AddExpenseFeatureScreen extends StatefulWidget {
@@ -45,7 +45,7 @@ class _AddExpenseFeatureScreenState extends State<AddExpenseFeatureScreen> {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (context) => AddExpenseBloc()
+      create: (context) => AddExpenseFeatureBloc()
         ..add(InitEvent(widget.args.expenseType)),
       child: Scaffold(
         appBar: AppBar(
@@ -73,7 +73,7 @@ class _AddExpenseFeatureScreenState extends State<AddExpenseFeatureScreen> {
             ],
           ),
         ),
-        body: BlocBuilder<AddExpenseBloc, AddExpenseState>(
+        body: BlocBuilder<AddExpenseFeatureBloc, AddExpenseFeatureState>(
           builder: (context, state) {
             return Stack(
               children: [
@@ -153,7 +153,7 @@ class _AddExpenseFeatureScreenState extends State<AddExpenseFeatureScreen> {
                           if (_formKey.currentState?.validate() ?? false) {
                             final amount = double.tryParse(_amountController.text) ?? 0.0;
                             
-                            context.read<AddExpenseBloc>().add(SaveTransactionEvent(
+                            context.read<AddExpenseFeatureBloc>().add(SaveTransactionEvent(
                               amount: amount,
                               description: _descriptionController.text,
                               isExpense: _transactionTypeIndex == 0,

@@ -1,19 +1,19 @@
 import 'package:pocket_wallet/core/models/expense_type.dart';
 
-class AddExpenseState {
+class AddExpenseFeatureState {
   final ExpenseType? expenseType;
   final bool isLoading;
 
-  AddExpenseState({
+  AddExpenseFeatureState({
     this.expenseType,
     this.isLoading = false,
   });
 
-  AddExpenseState copyWith({
+  AddExpenseFeatureState copyWith({
     ExpenseType? expenseType,
     bool? isLoading,
   }) {
-    return AddExpenseState(
+    return AddExpenseFeatureState(
       expenseType: expenseType ?? this.expenseType,
       isLoading: isLoading ?? this.isLoading,
     );

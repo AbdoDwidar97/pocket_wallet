@@ -5,25 +5,25 @@ import 'package:pocket_wallet/core/navigation/enums/app_popup_enum.dart';
 import 'package:pocket_wallet/core/presentation/base_bloc/base_bloc.dart';
 import 'package:pocket_wallet/core/repositories/expense_repo.dart';
 import '../../../main.dart';
-import 'add_expense_event.dart';
-import 'add_expense_state.dart';
+import 'add_expense_feature_event.dart';
+import 'add_expense_feature_state.dart';
 
-class AddExpenseBloc extends BaseBloc<AddExpenseEvent, AddExpenseState> {
+class AddExpenseFeatureBloc extends BaseBloc<AddExpenseFeatureEvent, AddExpenseFeatureState> {
   final ExpenseRepo _expenseRepo;
 
-  AddExpenseBloc() : _expenseRepo = sLocator.get<ExpenseRepo>(),
-        super(AddExpenseState()) {
+  AddExpenseFeatureBloc() : _expenseRepo = sLocator.get<ExpenseRepo>(),
+        super(AddExpenseFeatureState()) {
     on<InitEvent>(_onInit);
     on<SaveTransactionEvent>(_onSaveTransaction);
   }
 
-  void _onInit(InitEvent event, Emitter<AddExpenseState> emit) {
+  void _onInit(InitEvent event, Emitter<AddExpenseFeatureState> emit) {
     emit(state.copyWith(expenseType: event.expenseType));
   }
 
   Future<void> _onSaveTransaction(
     SaveTransactionEvent event,
-    Emitter<AddExpenseState> emit,
+    Emitter<AddExpenseFeatureState> emit,
   ) async {
     if (state.expenseType == null) return;
 

@@ -1,13 +1,13 @@
 import 'package:pocket_wallet/core/models/expense_type.dart';
 
-abstract class AddExpenseEvent {}
+abstract class AddExpenseFeatureEvent {}
 
-class InitEvent extends AddExpenseEvent {
+class InitEvent extends AddExpenseFeatureEvent {
   final ExpenseType expenseType;
   InitEvent(this.expenseType);
 }
 
-class SaveTransactionEvent extends AddExpenseEvent {
+class SaveTransactionEvent extends AddExpenseFeatureEvent {
   final double amount;
   final String description;
   final bool isExpense;

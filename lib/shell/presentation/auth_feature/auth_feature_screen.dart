@@ -73,7 +73,7 @@ class _AuthFeatureView extends StatelessWidget {
                 ),
               ),
             ),
-            LoadingOverlay(isLoading: state.isLoading),
+            if (state.isLoading) LoadingOverlay(),
           ],
         );
       },

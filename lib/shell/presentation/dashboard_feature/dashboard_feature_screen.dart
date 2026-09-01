@@ -4,7 +4,6 @@ import 'package:pocket_wallet/core/auth_manager/auth_manager.dart';
 import 'package:pocket_wallet/core/presentation/dashboard_feature/dashboard_feature_bloc.dart';
 import 'package:pocket_wallet/core/presentation/dashboard_feature/dashboard_feature_event.dart';
 import 'package:pocket_wallet/core/presentation/dashboard_feature/dashboard_feature_state.dart';
-import 'package:pocket_wallet/shell/di/service_locator_impl.dart';
 import 'package:pocket_wallet/shell/presentation/dashboard_feature/widgets/cash_reserve_widget.dart';
 import 'package:pocket_wallet/shell/presentation/dashboard_feature/widgets/dashboard_fab.dart';
 import 'package:pocket_wallet/shell/presentation/dashboard_feature/widgets/dashboard_tab_toggle.dart';
@@ -12,7 +11,7 @@ import 'package:pocket_wallet/shell/presentation/dashboard_feature/widgets/dashb
 import 'package:pocket_wallet/shell/presentation/dashboard_feature/widgets/monthly_expenses_widget.dart';
 import 'package:pocket_wallet/shell/presentation/widgets/common/loading_overlay.dart';
 import 'package:pocket_wallet/shell/presentation/widgets/common/pocket_wallet_footer_label.dart';
-
+import '../../../main.dart';
 import '../../utils/helpers/ui_helpers.dart';
 import '../../utils/app_util.dart';
 
@@ -73,7 +72,7 @@ class _DashboardFeatureView extends StatelessWidget {
               floatingActionButton: const DashboardFab(),
               bottomNavigationBar: const PocketWalletFooterLabel(),
             ),
-            LoadingOverlay(isLoading: state.isLoading),
+            if (state.isLoading) LoadingOverlay(),
           ],
         );
       },

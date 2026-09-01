@@ -2,10 +2,12 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:pocket_wallet/core/models/user_model.dart';
 import 'package:pocket_wallet/core/navigation/arguments/info_and_error_popup_args.dart';
 import 'package:pocket_wallet/core/navigation/enums/app_popup_enum.dart';
+import 'package:pocket_wallet/core/navigation/enums/app_route_enum.dart';
+import 'package:pocket_wallet/core/navigation/arguments/add_expense_screen_args.dart';
+import 'package:pocket_wallet/core/models/expense_type.dart';
 import 'package:pocket_wallet/core/presentation/base_bloc/base_bloc.dart';
 import 'package:pocket_wallet/core/auth_manager/auth_manager.dart';
-import 'package:pocket_wallet/shell/di/service_locator_impl.dart';
-
+import '../../../main.dart';
 import 'dashboard_feature_event.dart';
 import 'dashboard_feature_state.dart';
 
@@ -15,6 +17,7 @@ class DashboardFeatureBloc
     on<InitDashboardEvent>(_onInit);
     on<SwitchDashboardTabEvent>(_onSwitchTab);
     on<TransferToReserveEvent>(_onTransferToReserve);
+    on<AddExpenseClickedEvent>(_onAddExpenseClicked);
   }
 
   void _onInit(
@@ -151,5 +154,19 @@ class DashboardFeatureBloc
       monthlyBalance: 0,
       monthlyOut: state.monthlyOut + transferAmount,
     ));
+  }
+
+  void _onAddExpenseClicked(
+    AddExpenseClickedEvent event,
+    Emitter<DashboardFeatureState> emit,
+  ) {
+    navigationManager.push(
+      AppRouteEnum.addExpense,
+      arguments: AddExpenseScreenArgs(
+        expenseType: (state.selectedTab == DashboardTab.monthly) ?
+          ExpenseType.monthExpense :
+          ExpenseType.cashReserve,
+      ),
+    );
   }
 }

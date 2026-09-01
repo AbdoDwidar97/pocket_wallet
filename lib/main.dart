@@ -5,7 +5,10 @@ import 'package:pocket_wallet/shell/app/pocket_wallet_app.dart';
 import 'package:pocket_wallet/shell/di/app_module.dart';
 import 'package:pocket_wallet/shell/di/service_locator_impl.dart';
 
-Future<void> main() async {
+final sLocator = ServiceLocatorImpl();
+
+Future<void> main() async
+{
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp();
   await GoogleSignIn.instance.initialize();

@@ -4,7 +4,7 @@ import 'package:pocket_wallet/core/auth_manager/auth_manager.dart';
 import 'package:pocket_wallet/core/models/user_model.dart';
 import 'package:pocket_wallet/core/network/app_result.dart';
 import 'package:pocket_wallet/core/packages/nosql/nosql_client.dart';
-import 'package:pocket_wallet/shell/di/service_locator_impl.dart';
+import '../../main.dart';
 
 class GoogleAuthManagerImpl implements AuthManager {
   @override

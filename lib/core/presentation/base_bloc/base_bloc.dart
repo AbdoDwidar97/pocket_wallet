@@ -2,7 +2,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:pocket_wallet/core/navigation/navigation_manager.dart';
 import 'package:pocket_wallet/core/navigation/enums/app_popup_enum.dart';
 import 'package:pocket_wallet/core/navigation/arguments/info_and_error_popup_args.dart';
-import 'package:pocket_wallet/shell/di/service_locator_impl.dart';
+import '../../../main.dart';
 
 abstract class BaseBloc<Event, State> extends Bloc<Event, State> {
   final NavigationManager navigationManager;

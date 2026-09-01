@@ -3,17 +3,17 @@ import 'package:flutter/material.dart';
 abstract final class AppUtil {
   static const double _designWidth = 375;
 
-  static late MediaQueryData _mediaQuery;
+  static late Size _screenSize;
 
   static void init(BuildContext context) {
-    _mediaQuery = MediaQuery.of(context);
+    _screenSize = MediaQuery.sizeOf(context);
   }
 
-  static Size get screenSize => _mediaQuery.size;
+  static Size get screenSize => _screenSize;
 
-  static double get screenWidth => _mediaQuery.size.width;
+  static double get screenWidth => _screenSize.width;
 
-  static double get screenHeight => _mediaQuery.size.height;
+  static double get screenHeight => _screenSize.height;
 
   static bool get isSmallScreen => screenWidth < 360;
 

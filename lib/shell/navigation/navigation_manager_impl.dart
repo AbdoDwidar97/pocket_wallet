@@ -1,13 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:pocket_wallet/shell/presentation/auth_feature/auth_feature_screen.dart';
 import 'package:pocket_wallet/shell/presentation/dashboard_feature/dashboard_feature_screen.dart';
+import '../../core/navigation/arguments/base_screen_args.dart';
 import '../../core/navigation/enums/app_bottom_sheet_enum.dart';
 import '../../core/navigation/enums/app_popup_enum.dart';
 import '../../core/navigation/enums/app_route_enum.dart';
 import '../../core/navigation/navigation_manager.dart';
 import '../../core/navigation/arguments/popup_args.dart';
 import '../../core/navigation/arguments/info_and_error_popup_args.dart';
+import '../../core/navigation/arguments/add_expense_screen_args.dart';
 import '../presentation/widgets/popups/info_and_error_popup.dart';
+import 'package:pocket_wallet/shell/presentation/add_expense/add_expense_screen.dart';
 
 class NavigationManagerImpl implements NavigationManager {
   NavigationManagerImpl({GlobalKey<NavigatorState>? navigatorKey})
@@ -23,16 +26,16 @@ class NavigationManagerImpl implements NavigationManager {
   BuildContext get _context => _navigator.overlay!.context;
 
   @override
-  Future<T?> push<T>(AppRouteEnum route) {
+  Future<T?> push<T>(AppRouteEnum route, {BaseScreenArgs? arguments}) {
     return _navigator.push<T>(
-      MaterialPageRoute(builder: (_) => _buildRoute(route)),
+      MaterialPageRoute(builder: (_) => _buildRoute(route, arguments)),
     );
   }
 
   @override
-  Future<T?> pushReplacement<T>(AppRouteEnum route) {
+  Future<T?> pushReplacement<T>(AppRouteEnum route, {BaseScreenArgs? arguments}) {
     return _navigator.pushReplacement(
-      MaterialPageRoute<T>(builder: (_) => _buildRoute(route)),
+      MaterialPageRoute<T>(builder: (_) => _buildRoute(route, arguments)),
     );
   }
 
@@ -65,10 +68,11 @@ class NavigationManagerImpl implements NavigationManager {
     );
   }
 
-  Widget _buildRoute(AppRouteEnum route) {
+  Widget _buildRoute(AppRouteEnum route, BaseScreenArgs? arguments) {
     return switch (route) {
       AppRouteEnum.auth => const AuthFeatureScreen(),
       AppRouteEnum.dashboard => const DashboardFeatureScreen(),
+      AppRouteEnum.addExpense => AddExpenseScreen(args: arguments as AddExpenseScreenArgs),
     };
   }
 

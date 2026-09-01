@@ -17,3 +17,5 @@ class SwitchDashboardTabEvent extends DashboardFeatureEvent {
 }
 
 class TransferToReserveEvent extends DashboardFeatureEvent {}
+
+class AddExpenseClickedEvent extends DashboardFeatureEvent {}

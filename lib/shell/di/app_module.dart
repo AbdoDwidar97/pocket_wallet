@@ -7,6 +7,8 @@ import 'package:pocket_wallet/shell/network/network_executor_impl.dart';
 import '../../core/navigation/navigation_manager.dart';
 import '../../core/packages/nosql/nosql_client.dart';
 import '../navigation/navigation_manager_impl.dart';
+import '../../core/repositories/expense_repo.dart';
+import '../repositories/expense_repo_impl.dart';
 
 void initDependencies(ServiceLocator sl) {
 
@@ -24,5 +26,12 @@ void initDependencies(ServiceLocator sl) {
 
   sl.registerLazySingleton<NoSqlClient>(
     () => FirestoreNetworkCreator(executor: sl.get<NetworkExecutor>()).create(),
+  );
+
+  sl.registerLazySingleton<ExpenseRepo>(
+    () => ExpenseRepoImpl(
+      noSqlClient: sl.get<NoSqlClient>(),
+      authManager: sl.get<AuthManager>(),
+    ),
   );
 }

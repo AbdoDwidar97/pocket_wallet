@@ -1,5 +1,10 @@
 import 'package:flutter/material.dart';
 
+import 'package:flutter_bloc/flutter_bloc.dart';
+
+import '../../../../core/presentation/dashboard_feature/dashboard_feature_bloc.dart';
+import '../../../../core/presentation/dashboard_feature/dashboard_feature_event.dart';
+
 import '../../../utils/app_util.dart';
 
 /// A purple floating action button with a "+" icon for adding
@@ -13,7 +18,7 @@ class DashboardFab extends StatelessWidget {
 
     return FloatingActionButton(
       onPressed: () {
-        // TODO: Navigate to add transaction screen
+        context.read<DashboardFeatureBloc>().add(AddExpenseClickedEvent());
       },
       backgroundColor: colorScheme.primary,
       elevation: 4,

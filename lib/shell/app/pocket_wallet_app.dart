@@ -4,11 +4,11 @@ import 'package:pocket_wallet/core/constants/app_constants.dart';
 import 'package:pocket_wallet/core/presentation/theme/theme_bloc.dart';
 import 'package:pocket_wallet/core/presentation/theme/theme_event.dart';
 import 'package:pocket_wallet/core/presentation/theme/theme_state.dart';
-import 'package:pocket_wallet/shell/di/service_locator_impl.dart';
 import 'package:pocket_wallet/shell/presentation/auth_feature/auth_feature_screen.dart';
 import 'package:pocket_wallet/shell/utils/app_util.dart';
 
 import '../../core/navigation/navigation_manager.dart';
+import '../../main.dart';
 import '../utils/app_theme.dart';
 
 class PocketWalletApp extends StatelessWidget {

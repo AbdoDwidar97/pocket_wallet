@@ -24,7 +24,6 @@ class AddExpenseFeatureScreen extends StatefulWidget {
 }
 
 class _AddExpenseFeatureScreenState extends State<AddExpenseFeatureScreen> {
-  int _transactionTypeIndex = 0; // 0 for Expense, 1 for Income
   final TextEditingController _amountController = TextEditingController();
   final TextEditingController _descriptionController = TextEditingController();
   final TextEditingController _dateTextEditingController = TextEditingController(text: DateFormat('MM/dd/yyyy').format(DateTime.now()));
@@ -46,12 +45,15 @@ class _AddExpenseFeatureScreenState extends State<AddExpenseFeatureScreen> {
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (context) => AddExpenseFeatureBloc()
-        ..add(InitEvent(widget.args.expenseType)),
+        ..add(InitEvent(
+          expenseType: widget.args.expenseType,
+          balance: widget.args.balance,
+        )),
       child: Scaffold(
         appBar: AppBar(
           leading: IconButton(
             icon: const Icon(Icons.arrow_back_ios_new, size: 20),
-            onPressed: () => Navigator.of(context).pop(),
+            onPressed: () => Navigator.of(context).pop(false),
           ),
           title: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -100,11 +102,11 @@ class _AddExpenseFeatureScreenState extends State<AddExpenseFeatureScreen> {
                           AppColors.expenseText,
                           AppColors.incomeText,
                         ],
-                        selectedIndex: _transactionTypeIndex,
+                        selectedIndex: state.transactionTypeIndex,
                         onChanged: (index) {
-                          setState(() {
-                            _transactionTypeIndex = index;
-                          });
+                          context.read<AddExpenseFeatureBloc>().add(
+                            ChangeTransactionTypeEvent(index: index),
+                          );
                         },
                       ),
                       UiHelpers.verticalSpace(0.03),
@@ -140,7 +142,7 @@ class _AddExpenseFeatureScreenState extends State<AddExpenseFeatureScreen> {
                         listenable: Listenable.merge([_amountController, _descriptionController]),
                         builder: (context, _) {
                           return TransactionPreviewCard(
-                            isExpense: _transactionTypeIndex == 0,
+                            isExpense: state.transactionTypeIndex == 0,
                             amountText: _amountController.text.isEmpty ? '0.00' : _amountController.text,
                             descriptionText: _descriptionController.text.isEmpty ? 'What\'s this for?' : _descriptionController.text,
                           );
@@ -156,7 +158,6 @@ class _AddExpenseFeatureScreenState extends State<AddExpenseFeatureScreen> {
                             context.read<AddExpenseFeatureBloc>().add(SaveTransactionEvent(
                               amount: amount,
                               description: _descriptionController.text,
-                              isExpense: _transactionTypeIndex == 0,
                             ));
                           }
                         },

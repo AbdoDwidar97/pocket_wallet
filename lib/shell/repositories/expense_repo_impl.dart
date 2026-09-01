@@ -1,4 +1,3 @@
-import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:pocket_wallet/core/auth_manager/auth_manager.dart';
 import 'package:pocket_wallet/core/models/expense_model.dart';
 import 'package:pocket_wallet/core/models/expense_type.dart';
@@ -17,7 +16,7 @@ class ExpenseRepoImpl implements ExpenseRepo {
         _authManager = authManager;
 
   @override
-  Future<AppResult<void>> saveExpense(ExpenseModel expense) async {
+  Future<AppResult<String>> saveExpense(ExpenseModel expense) async {
     final user = _authManager.authenticatedUser;
 
     final String collectionName = expense.expenseType == ExpenseType.monthExpense
@@ -36,19 +35,53 @@ class ExpenseRepoImpl implements ExpenseRepo {
       expenseType: expense.expenseType,
     );
 
-    // auto-generate ID from firestore
-    final idToSave = expenseToSave.id ?? FirebaseFirestore.instance.collection(collectionName).doc().id;
-
-    return await _noSqlClient.setDocument(
+    // Add document via firestore auto-generating the ID
+    final result = await _noSqlClient.addDocument(
       collection: collectionName,
-      id: idToSave,
       data: expenseToSave.toJson(),
+    );
+
+    return result.when(
+      onSuccess: (generatedId) => Success(generatedId),
+      onFailure: (message) => Failure(message),
     );
   }
 
   @override
-  Future<AppResult<List<ExpenseModel>>> getExpenses(ExpenseType expenseType) {
-    // TODO: implement getExpenses
-    throw UnimplementedError();
+  Future<AppResult<void>> deleteExpense(String id, ExpenseType expenseType) async {
+    final String collectionName = expenseType == ExpenseType.monthExpense
+        ? 'MonthlyExpenses'
+        : 'CashReserveExpenses';
+
+    return await _noSqlClient.deleteDocument(
+      collection: collectionName,
+      id: id,
+    );
+  }
+
+  @override
+  Future<AppResult<List<ExpenseModel>>> getExpenses(ExpenseType expenseType) async {
+    final user = _authManager.authenticatedUser;
+    
+    final String collectionName = expenseType == ExpenseType.monthExpense
+        ? 'MonthlyExpenses'
+        : 'CashReserveExpenses';
+
+    final result = await _noSqlClient.getDocuments(
+      collection: collectionName,
+      query: {
+        'mainAccountId': user.mainAccountID,
+      },
+      orderByField: 'date',
+      descending: true,
+    );
+
+    return result.when(
+      onSuccess: (dataList) {
+        final expenses = dataList.map((data) => ExpenseModel.fromJson(data, expenseType)).toList();
+        return Success(expenses);
+      },
+      onFailure: (message) => Failure(message),
+    );
   }
 }

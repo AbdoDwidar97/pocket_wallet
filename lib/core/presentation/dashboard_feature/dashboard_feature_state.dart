@@ -1,22 +1,7 @@
 import 'package:pocket_wallet/core/models/user_model.dart';
+import 'package:pocket_wallet/core/models/expense_model.dart';
 
 enum DashboardTab { monthly, reserve }
-
-class TransactionItem {
-  final String title;
-  final String date;
-  final String category;
-  final double amount;
-  final bool isExpense;
-
-  const TransactionItem({
-    required this.title,
-    required this.date,
-    required this.category,
-    required this.amount,
-    required this.isExpense,
-  });
-}
 
 class DashboardFeatureState {
   final DashboardTab selectedTab;
@@ -27,12 +12,12 @@ class DashboardFeatureState {
   final int monthlyItemCount;
   final String selectedMonth;
   final int selectedYear;
-  final List<TransactionItem> monthlyTransactions;
+  final List<ExpenseModel> monthlyTransactions;
   final double reserveBalance;
   final double reserveIn;
   final double reserveOut;
   final int reserveItemCount;
-  final List<TransactionItem> reserveTransactions;
+  final List<ExpenseModel> reserveTransactions;
   final bool isLoading;
   final String userFirstName;
 
@@ -77,12 +62,12 @@ class DashboardFeatureState {
     int? monthlyItemCount,
     String? selectedMonth,
     int? selectedYear,
-    List<TransactionItem>? monthlyTransactions,
+    List<ExpenseModel>? monthlyTransactions,
     double? reserveBalance,
     double? reserveIn,
     double? reserveOut,
     int? reserveItemCount,
-    List<TransactionItem>? reserveTransactions,
+    List<ExpenseModel>? reserveTransactions,
     bool? isLoading,
     String? userFirstName,
   }) {

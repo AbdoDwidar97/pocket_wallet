@@ -4,17 +4,26 @@ abstract class AddExpenseFeatureEvent {}
 
 class InitEvent extends AddExpenseFeatureEvent {
   final ExpenseType expenseType;
-  InitEvent(this.expenseType);
+  final double balance;
+  
+  InitEvent({
+    required this.expenseType,
+    required this.balance,
+  });
 }
 
 class SaveTransactionEvent extends AddExpenseFeatureEvent {
   final double amount;
   final String description;
-  final bool isExpense;
 
   SaveTransactionEvent({
     required this.amount,
     required this.description,
-    required this.isExpense,
   });
+}
+
+class ChangeTransactionTypeEvent extends AddExpenseFeatureEvent {
+  final int index;
+
+  ChangeTransactionTypeEvent({required this.index});
 }

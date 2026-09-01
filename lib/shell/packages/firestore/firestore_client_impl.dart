@@ -23,6 +23,20 @@ class FirestoreClientImpl implements NoSqlClient {
   }
 
   @override
+  Future<AppResult<String>> addDocument({
+    required String collection,
+    required Map<String, dynamic> data,
+  }) {
+    return _executor.execute(
+      () => _guard(() async {
+        final docRef = await _firestore.collection(collection).add(data);
+        return docRef.id;
+      }),
+      fallbackMessage: 'Failed to add document.',
+    );
+  }
+
+  @override
   Future<AppResult<Map<String, dynamic>?>> getDocument({
     required String collection,
     required String id,
@@ -44,6 +58,8 @@ class FirestoreClientImpl implements NoSqlClient {
   Future<AppResult<List<Map<String, dynamic>>>> getDocuments({
     required String collection,
     Map<String, dynamic>? query,
+    String? orderByField,
+    bool descending = false,
   }) {
     return _executor.execute(
       () => _guard(() async {
@@ -52,6 +68,10 @@ class FirestoreClientImpl implements NoSqlClient {
           query.forEach((key, value) {
             ref = ref.where(key, isEqualTo: value);
           });
+        }
+        
+        if (orderByField != null) {
+          ref = ref.orderBy(orderByField, descending: descending);
         }
 
         final snapshot = await ref.get();

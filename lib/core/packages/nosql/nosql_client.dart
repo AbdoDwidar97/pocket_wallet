@@ -9,6 +9,13 @@ abstract interface class NoSqlClient {
   Future<AppResult<List<Map<String, dynamic>>>> getDocuments({
     required String collection,
     Map<String, dynamic>? query,
+    String? orderByField,
+    bool descending = false,
+  });
+
+  Future<AppResult<String>> addDocument({
+    required String collection,
+    required Map<String, dynamic> data,
   });
 
   Future<AppResult<void>> setDocument({

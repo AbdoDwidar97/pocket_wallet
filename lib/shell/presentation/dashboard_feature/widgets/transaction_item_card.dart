@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:pocket_wallet/core/presentation/dashboard_feature/dashboard_feature_state.dart';
+import 'package:pocket_wallet/core/models/expense_model.dart';
 import 'package:pocket_wallet/shell/utils/helpers/currency_formatter.dart';
+import 'package:intl/intl.dart';
 
 import '../../../utils/app_util.dart';
 import '../../../utils/helpers/ui_helpers.dart';
@@ -14,21 +15,21 @@ class TransactionItemCard extends StatelessWidget {
   });
 
   /// The transaction data to display.
-  final TransactionItem transaction;
+  final ExpenseModel transaction;
 
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
 
-    final isExpense = transaction.isExpense;
+    final isExpense = transaction.amount < 0;
     final iconColor = isExpense ? colorScheme.error : colorScheme.tertiary;
     final iconBgColor =
         isExpense ? colorScheme.errorContainer : colorScheme.primaryContainer;
     final amountColor = isExpense ? colorScheme.error : colorScheme.tertiary;
     final amountText = isExpense
-        ? '-${transaction.amount.toCurrency()}'
-        : '+${transaction.amount.toCurrency()}';
+        ? '-${transaction.amount.abs().toCurrency()}'
+        : '+${transaction.amount.abs().toCurrency()}';
 
     return Container(
       padding: EdgeInsets.symmetric(
@@ -50,8 +51,8 @@ class TransactionItemCard extends StatelessWidget {
           UiHelpers.horizontalSpace(0.03),
           Expanded(
             child: _TransactionDetails(
-              title: transaction.title,
-              subtitle: '${transaction.date} · ${transaction.category}',
+              title: transaction.description,
+              subtitle: '${DateFormat('MMM d').format(transaction.date)} · ${transaction.userName}',
             ),
           ),
           Text(

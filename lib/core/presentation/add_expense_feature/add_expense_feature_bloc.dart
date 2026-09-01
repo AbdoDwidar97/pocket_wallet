@@ -15,10 +15,21 @@ class AddExpenseFeatureBloc extends BaseBloc<AddExpenseFeatureEvent, AddExpenseF
         super(AddExpenseFeatureState()) {
     on<InitEvent>(_onInit);
     on<SaveTransactionEvent>(_onSaveTransaction);
+    on<ChangeTransactionTypeEvent>(_onChangeTransactionType);
   }
 
   void _onInit(InitEvent event, Emitter<AddExpenseFeatureState> emit) {
-    emit(state.copyWith(expenseType: event.expenseType));
+    emit(state.copyWith(
+      expenseType: event.expenseType,
+      balance: event.balance,
+    ));
+  }
+
+  void _onChangeTransactionType(
+    ChangeTransactionTypeEvent event,
+    Emitter<AddExpenseFeatureState> emit,
+  ) {
+    emit(state.copyWith(transactionTypeIndex: event.index));
   }
 
   Future<void> _onSaveTransaction(
@@ -32,9 +43,23 @@ class AddExpenseFeatureBloc extends BaseBloc<AddExpenseFeatureEvent, AddExpenseF
       return;
     }
 
+    final isExpense = state.transactionTypeIndex == 0;
+
+    if (isExpense && event.amount > (state.balance)) {
+      await navigationManager.showPopup(
+          popup: AppPopupEnum.infoAndError,
+          arguments: const InfoAndErrorPopupArgs(
+              title: 'Error',
+              message: 'Amount exceeds the current balance.',
+              type: PopupType.error,
+          )
+      );
+      return;
+    }
+
     emit(state.copyWith(isLoading: true));
 
-    final signedAmount = event.isExpense ? -event.amount : event.amount;
+    final signedAmount = isExpense ? -event.amount : event.amount;
 
     final expense = ExpenseModel(
       amount: signedAmount,
@@ -60,7 +85,7 @@ class AddExpenseFeatureBloc extends BaseBloc<AddExpenseFeatureEvent, AddExpenseF
                 message: 'Expense Added successfully!',
                 type: PopupType.info
             ));
-        navigationManager.pop();
+        navigationManager.pop(true);
       },
       onFailure: (message) => handleError(message),
     );

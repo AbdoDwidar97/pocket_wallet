@@ -6,6 +6,7 @@ import 'package:pocket_wallet/core/presentation/dashboard_feature/dashboard_feat
 
 import '../../../utils/app_util.dart';
 import '../../../utils/helpers/ui_helpers.dart';
+import '../../widgets/common/empty_transaction_list_widget.dart';
 import 'balance_summary_card.dart';
 import 'month_picker_row.dart';
 import 'transaction_item_card.dart';
@@ -39,16 +40,20 @@ class MonthlyExpensesWidget extends StatelessWidget {
               MonthPickerRow(monthYearLabel: state.monthYearLabel),
               UiHelpers.verticalSpace(0.015),
               Expanded(
-                child: ListView.separated(
-                  padding: EdgeInsets.only(bottom: AppUtil.h(0.1)),
-                  itemCount: state.monthlyTransactions.length,
-                  separatorBuilder: (context, index) => UiHelpers.verticalSpace(0.01),
-                  itemBuilder: (context, index) {
-                    return TransactionItemCard(
-                      transaction: state.monthlyTransactions[index],
-                    );
-                  },
-                ),
+                child: state.monthlyTransactions.isEmpty
+                    ? const EmptyTransactionListWidget(
+                        message: 'No transactions this month',
+                      )
+                    : ListView.separated(
+                        padding: EdgeInsets.only(bottom: AppUtil.h(0.1)),
+                        itemCount: state.monthlyTransactions.length,
+                        separatorBuilder: (context, index) => UiHelpers.verticalSpace(0.01),
+                        itemBuilder: (context, index) {
+                          return TransactionItemCard(
+                            transaction: state.monthlyTransactions[index],
+                          );
+                        },
+                      ),
               ),
             ],
           ),

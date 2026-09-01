@@ -9,8 +9,8 @@ import '../../core/navigation/navigation_manager.dart';
 import '../../core/navigation/arguments/popup_args.dart';
 import '../../core/navigation/arguments/info_and_error_popup_args.dart';
 import '../../core/navigation/arguments/add_expense_screen_args.dart';
+import '../presentation/add_expense_feature/add_expense_feature_screen.dart';
 import '../presentation/widgets/popups/info_and_error_popup.dart';
-import 'package:pocket_wallet/shell/presentation/add_expense/add_expense_screen.dart';
 
 class NavigationManagerImpl implements NavigationManager {
   NavigationManagerImpl({GlobalKey<NavigatorState>? navigatorKey})
@@ -72,7 +72,7 @@ class NavigationManagerImpl implements NavigationManager {
     return switch (route) {
       AppRouteEnum.auth => const AuthFeatureScreen(),
       AppRouteEnum.dashboard => const DashboardFeatureScreen(),
-      AppRouteEnum.addExpense => AddExpenseScreen(args: arguments as AddExpenseScreenArgs),
+      AppRouteEnum.addExpense => AddExpenseFeatureScreen(args: arguments as AddExpenseScreenArgs),
     };
   }
 

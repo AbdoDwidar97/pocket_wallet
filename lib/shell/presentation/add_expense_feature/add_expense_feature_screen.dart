@@ -14,16 +14,16 @@ import 'package:pocket_wallet/shell/utils/app_colors.dart';
 import 'package:pocket_wallet/shell/utils/helpers/ui_helpers.dart';
 import 'widgets/transaction_preview_card.dart';
 
-class AddExpenseScreen extends StatefulWidget {
+class AddExpenseFeatureScreen extends StatefulWidget {
   final AddExpenseScreenArgs args;
 
-  const AddExpenseScreen({super.key, required this.args});
+  const AddExpenseFeatureScreen({super.key, required this.args});
 
   @override
-  State<AddExpenseScreen> createState() => _AddExpenseScreenState();
+  State<AddExpenseFeatureScreen> createState() => _AddExpenseFeatureScreenState();
 }
 
-class _AddExpenseScreenState extends State<AddExpenseScreen> {
+class _AddExpenseFeatureScreenState extends State<AddExpenseFeatureScreen> {
   int _transactionTypeIndex = 0; // 0 for Expense, 1 for Income
   final TextEditingController _amountController = TextEditingController();
   final TextEditingController _descriptionController = TextEditingController();
